@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026TGS & 火星游戏达人知识答题</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+  h1 { text-align: center; margin-bottom: 20px; }
+  .question { margin-bottom: 20px; padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .options button { margin: 5px 0; display: block; padding: 10px; width: 100%; border: 1px solid #ccc; border-radius: 5px; background: #f9f9f9; cursor: pointer; text-align: left; }
+  .options button.correct { background-color: #c8e6c9; border-color: #388e3c; color: #388e3c; }
+  .options button.wrong { background-color: #ffcdd2; border-color: #d32f2f; color: #d32f2f; }
+  .explanation { margin-top: 10px; font-size: 0.9em; color: #555; display: none; }
+  #score { font-size: 1.2em; margin-top: 20px; text-align: center; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>2026TGS & 火星游戏达人知识答题</h1>
+<div id="quiz-container"></div>
+<div id="score"></div>
+<script>
+const quizData = 
+[{"question": "TGS 参展商非常多，如果遇到展位需要排队体验，玩家通常会直接放弃。", "type": "tf", "answer": false, "explanation": "玩家愿意排 1～3 小时，只为体验 10 分钟的新游戏，“试玩体验”在 TGS 非常关键。"}, {"question": "世界知名游戏展会包括：柏林游戏展、日本TGS、洛杉矶E3、首尔G-Star、ChinaJoy上海。", "type": "tf", "answer": false, "explanation": "世界知名游戏展会包括科隆游戏展Gamescom、日本东京Tokyo Game Show（TGS）、美国洛杉矶E3（Electronic Entertainment Expo）、韩国釜山G-Star（手游）、中国上海ChinaJoy（B2C）。"}, {"question": "TGS 现场媒体特别多，是品牌曝光的重要渠道。", "type": "tf", "answer": true, "explanation": "GameSpark、4Gamer、Famitsu 等媒体现场拍摄、直播，是品牌曝光的重要渠道。"}, {"question": "TGS 超级重视试玩机数量，如果机器太少，会因为排队过长导致玩家放弃，影响口碑。", "type": "tf", "answer": true, "explanation": "如果机器太少，会“排队过长导致玩家放弃”，影响口碑。"}, {"question": "《最终幻想》一开始是制作公司的“最后一搏（Final Fantasy）”，结果失败。", "type": "tf", "answer": false, "explanation": "制作人把它取名为“Final Fantasy（最终幻想）”，结果大获成功。"}, {"question": "日本游戏角色的发色和角色性格有关，是日本独特的视觉符号文化。", "type": "tf", "answer": true, "explanation": "例如蓝色偏冷静，粉色偏活泼，是日本独特的视觉符号文化。"}, {"question": "《塞尔达传说》的主角是塞尔达。", "type": "tf", "answer": false, "explanation": "塞尔达是公主名字，主角是林克。"},  {"question": "游戏产业结构分为“研发 → 发行 → 平台 → 玩家”四层。", "type": "tf", "answer": true, "explanation": "比如：制作方 → 发行方 → Steam/PS/Switch → 玩家。"}, {"question": "游戏发行商 (Publisher) 比制作方 (Developer) 更赚钱。", "type": "tf", "answer": true, "explanation": "因为他们负责市场、渠道、全球上线。"}, {"question": "主机平台对游戏抽成率通常是 50%。", "type": "tf", "answer": false, "explanation": "PS、Switch、Steam 均采用 30% 的分成模式。"}, {"question": "日本使用游戏分评级制度（CERO），分为幼儿、儿童、成人和限制级。", "type": "tf", "answer": false, "explanation": "日本使用 CERO A（全年龄）～Z（成人）"}, {"question": "玩家社区影响游戏生死。", "type": "tf", "answer": true, "explanation": "Reddit、日本 5ch、中国 B站评论都能影响风评。"},  {"question": "日本动画师收入很高。", "type": "tf", "answer": false, "explanation": "日本动画师收入普遍不高。但职业荣誉度很高，是“艺术家”身份。"}, {"question": "TGS（Tokyo Game Show）是日本最大游戏展之一。", "type": "tf", "answer": true, "explanation": "TGS 每年 9 月在千叶幕张举行，是亚洲最重要游戏展。全球厂商都会来发布新产品，是中国游戏公司最看重的日本展会。"}, {"question": "TGS 的展期分两天商务（B2B）+ 两天面对粉丝（B2C）。2026年展会将会变成5天。", "type": "tf", "answer": true, "explanation": "TGS前两天只接待行业人士，非常适合商务谈合作；后两天对玩家开放，人潮爆满。2026年对玩家开放改为3天。"}, {"question": "TGS 是中国游戏公司出海日本的重要舞台。", "type": "tf", "answer": true, "explanation": "米哈游、腾讯、完美世界等大厂都会参展，许多日本媒体专门关注“中国力量”。"}, {"question": "日本三大游戏巨头：任天堂、索尼、松下。", "type": "tf", "answer": false, "explanation": "日本三大游戏巨头：任天堂、索尼、世嘉。任天堂主打家用机（Switch），索尼主打 PlayStation，世嘉历史悠久，是日本游戏文化核心力量。"}, {"question": "任天堂几乎不参加 TGS，但产品永远是话题中心。", "type": "tf", "answer": true, "explanation": "任天堂喜欢举办自己的发布会，如 Nintendo Direct，这让它更神秘。"}, {"question": "CAPCOM（卡普空）是出品乙女恋爱类游戏的著名厂商。", "type": "tf", "answer": false, "explanation": "CAPCOM（卡普空）是动作游戏的全球顶级厂商。《生化危机》《怪物猎人》《街霸》等 IP 都在全球爆火，在 TGS 上常办大型舞台活动。"}, {"question": "超级马里奥中，马里奥的弟弟叫路易吉，两人都是“美国水管工”。", "type": "tf", "answer": false, "explanation": "马里奥的弟弟叫路易吉，两人都是“意大利水管工”。虽然任天堂是日本公司，但角色设定是意大利人，这是游戏史上有趣的跨文化案例。"}, {"question": "PlayStation 的诞生来自任天堂“拒绝索尼合作”。", "type": "tf", "answer": true, "explanation": "当年任天堂弃用索尼的 CD 技术，激怒了索尼，索性自立门户做出 PS1，创造历史。"},  {"question": "Xbox 是美国微软的主机品牌。", "type": "tf", "answer": true, "explanation": "Xbox在日本市场影响力弱，但在欧美非常强大。"}, {"question": "Steam 是全球 PC 游戏发行平台第一名。", "type": "tf", "answer": true, "explanation": "任何独立游戏、3A 大作都必须在 Steam 发售，可以视为“游戏界的淘宝天猫”。"}, {"question": "Indie（独立游戏）通常由大团队制作。", "type": "tf", "answer": false, "explanation": "Indie（独立游戏）通常由小团队制作。创意水平普遍很高，在 TGS indie 区占比很大，是媒体最爱。"}, {"question": "“AAA 游戏”指预算巨大、画面顶级的游戏。", "type": "tf", "answer": true, "explanation": "典型如《GTA》《使命召唤》《巫师3》，类似电影中的大片。"}, {"question": "Switch 玩家追求裸机使用，保护壳、膜会影响手感，所以玩家从不购买。", "type": "tf", "answer": false, "explanation": "Switch 玩家特别爱买周边保护壳。日本 Switch 用户量巨大，收纳包、保护壳、摇杆帽需求非常强。"}, {"question": "世界销量最高游戏是《俄罗斯方块》。", "type": "tf", "answer": false, "explanation": "世界销量最高游戏是《我的世界》（Minecraft）。全球销量超过 3 亿，不分年龄层都能玩。"}, {"question": "《宝可梦》是史上最赚钱 IP。", "type": "tf", "answer": true, "explanation": "其总商业价值超过漫威、星战等美国超级 IP。"}, {"question": "《原神》是中国最成功的全球化游戏之一。", "type": "tf", "answer": true, "explanation": "在日本、美国、韩国等市场都有极强影响力。TGS 上经常有大量原神玩家。"}, {"question": "TGS的参展商主要是游戏制作和发行方，硬件厂商、外设厂商无关紧要。", "type": "tf", "answer": false, "explanation": "游戏外设包括键盘、鼠标、耳机、手柄等所有“操作设备”。硬件厂商是 TGS 的核心展商群体之一。"}, {"question": "日本玩家非常注重手感。", "type": "tf", "answer": true, "explanation": "他们很在意键盘轴体、按键力度、手柄摇杆精度等细节。"}, {"question": "RGB 灯效是全球玩家共同爱好。", "type": "tf", "answer": true, "explanation": "“越亮越强”，对很多年轻玩家是真需求。"}, {"question": "电竞耳机的核心卖点是声音清晰。", "type": "tf", "answer": false, "explanation": "电竞耳机的核心卖点是“听声辨位”。FPS 玩家需要精准听清脚步声、枪声方向，硬件体验决定胜负。"}, {"question": "玩家不愿意在展会上“试用”外设，因为短暂体验看不出手感。", "type": "tf", "answer": false, "explanation": "玩家愿意在展会上“试用”外设。只要体验好，现场下单率远高于普通展会，是外设厂的黄金展会。"}, {"question": "游戏开发常需 1～5 年，独立游戏可能 1 年，AAA 大作可能 5 年以上。", "type": "tf", "answer": true, "explanation": "独立游戏可能 1 年，AAA 大作可能 5 年以上。"}];
+const container = document.getElementById("quiz-container");
+let totalScore = 0;
+let answeredCount = 0;
+quizData.forEach((q, index) => {
+  const qDiv = document.createElement("div");
+  qDiv.className = "question";
+  qDiv.innerHTML = `<strong>Q${index + 1}: ${q.question}</strong>`;
+  const optionsDiv = document.createElement("div");
+  optionsDiv.className = "options";
+  ["正确","错误"].forEach((opt,i)=>{
+    const btn = document.createElement("button");
+    btn.textContent = opt;
+    btn.addEventListener("click", ()=>{
+      const correct = (q.answer===true && i===0)||(q.answer===false && i===1);
+      btn.classList.add(correct?"correct":"wrong");
+      Array.from(optionsDiv.children).forEach(b=>b.disabled=true);
+      exp.style.display="block";
+      if(correct) totalScore++;
+      answeredCount++;
+      checkAllAnswered();
+    });
+    optionsDiv.appendChild(btn);
+  });
+  const exp = document.createElement("div");
+  exp.className="explanation";
+  exp.textContent = `解析: ${q.explanation}`;
+  qDiv.appendChild(optionsDiv);
+  qDiv.appendChild(exp);
+  container.appendChild(qDiv);
+});
+function checkAllAnswered(){
+  if(answeredCount===quizData.length){
+    document.getElementById("score").textContent = `答题完成！火星人，你的得分是：${totalScore} / ${quizData.length}`;
+  }
+}
+</script>
+</body>
+</html>
